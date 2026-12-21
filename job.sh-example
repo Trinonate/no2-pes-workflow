@@ -1,0 +1,12 @@
+#!/bin/bash
+#BSUB -J xxx
+#BSUB -q serial
+#BSUB -n 8
+#BSUB -o job_%J.out
+#BSUB -e job_%J.err
+
+echo "Task started on $(hostname) at $(date)"
+molpro -n 8 -s -W ./ -d tmp/ --no-xml-output xxx.inp &
+wait
+
+echo "Task completed at $(date)"

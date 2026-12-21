@@ -1,0 +1,41 @@
+template: template.in
+stage2: config/stage2.csv
+stage2_bad_points: config/stage2_bad_points.csv
+queue: mpi
+pool_cores: 64
+tasks_per_64_cores: 6
+task_cores: 8
+job_queue: serial
+job_cores: 8
+cores: 64
+runs_dir: runs
+data_dir: data
+state_dir: state
+logs_dir: logs
+theta_range: [0.0, 90.0]
+min_bond: 0.6
+equilibrium:
+  r: 2.2
+  R: 0.5
+  theta: 90.0
+donor_candidates: 3
+max_attempts: 2
+fresh_fallback: false
+poll: 15
+idle_poll: 10
+idle_timeout: 0
+stale_running_hours: 2
+cleanup_tmp: true
+archive_wfu: false
+archive_tmp: false
+molpro:
+  command: molpro
+  args:
+    - -n
+    - "{task_cores}"
+    - -s
+    - -W
+    - ./
+    - -d
+    - tmp/
+    - --no-xml-output
